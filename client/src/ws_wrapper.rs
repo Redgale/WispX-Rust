@@ -60,6 +60,16 @@ pub struct WebSocketWrapper {
 	onmessage: SendWrapper<Closure<dyn Fn(MessageEvent)>>,
 }
 
+// A socket dropped while it is still connecting has events to come, for closures that are freed by then.
+impl Drop for WebSocketWrapper {
+	fn drop(&mut self) {
+		self.inner.set_onopen(None);
+		self.inner.set_onclose(None);
+		self.inner.set_onerror(None);
+		self.inner.set_onmessage(None);
+	}
+}
+
 pub struct WebSocketReader {
 	read_rx: Receiver<WebSocketMessage>,
 	closed: Arc<AtomicBool>,

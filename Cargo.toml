@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = ["server", "client", "wisp", "simple-wisp-client", "bench", "bench/wisp-legacy"]
+exclude = ["client/hyper-util"]
 
 [profile.release]
 lto = true

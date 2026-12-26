@@ -456,6 +456,9 @@ impl EpoxyClient {
 			.http1_title_case_headers(options.title_case_headers)
 			.http1_max_headers(options.header_limit);
 
+		// h2 takes 16 KB of response headers otherwise, and some sites send more (Gemini: 27 KB)
+		#[cfg(feature = "full")]
+		builder.http2_max_header_list_size(256 * 1024);
 		#[cfg(feature = "full")]
 		builder.http2_max_concurrent_reset_streams(10); // set back to default, on wasm it is 0
 		let client = builder.build(service);

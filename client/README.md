@@ -16,6 +16,9 @@ bash build.sh
 ```
 The WASM binary and JS bindings will be placed in `pkg`.
 
+`hyper-util/` is [hyper-util-wasm](https://github.com/r58Playz/hyper-util-wasm) at 07117dd (MIT) with one method added,
+`http2_max_header_list_size`, so that sites with more than 16 KB of response headers load over HTTP/2.
+
 ## Usage
 Examples are available in [`demo.js`](demo.js).
 
